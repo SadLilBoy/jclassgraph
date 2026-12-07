@@ -1,0 +1,977 @@
+:root {
+  --bg: #0f1115;
+  --panel: #161a21;
+  --panel-2: #1d222c;
+  --border: #2a303c;
+  --text: #e6e8ec;
+  --text-dim: #9aa3b2;
+  --accent: #6ea8fe;
+  --accent-bg: rgba(110, 168, 254, 0.12);
+  --accent-border: rgba(110, 168, 254, 0.45);
+  --danger: #ff7b72;
+  --success: #3fb950;
+
+  /* 硬编码颜色也抽到变量里，方便主题切换 */
+  --c-good: #3fb950;
+  --c-cp-tag: #7fc8ff;
+  --c-field: #7fc8ff;
+  --c-method: #3fb950;
+  --c-hex-lang-bg: rgba(255, 184, 92, 0.15);
+  --c-hex-lang-fg: #ffb85c;
+  --c-hl-bg: rgba(127, 200, 255, 0.18);
+  --c-hl-bg-strong: rgba(127, 200, 255, 0.35);
+  --c-hl-fg: #7fc8ff;
+  --c-hl-border: rgba(127, 200, 255, 0.5);
+  --c-section-hl: rgba(127, 200, 255, 0.12);
+
+  --mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Hiragino Sans GB', monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Hiragino Sans GB', Roboto, 'Helvetica Neue', sans-serif;
+
+  font-family: var(--sans);
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------ 浅色主题覆盖 ------ */
+html[data-theme="light"] {
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --panel-2: #f6f8fa;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --text-dim: #57606a;
+  --accent: #0969da;
+  --accent-bg: rgba(9, 105, 218, 0.1);
+  --accent-border: rgba(9, 105, 218, 0.4);
+  --danger: #cf222e;
+  --success: #1a7f37;
+
+  --c-good: #1a7f37;
+  --c-cp-tag: #0969da;
+  --c-field: #0969da;
+  --c-method: #1a7f37;
+  --c-hex-lang-bg: rgba(255, 140, 0, 0.12);
+  --c-hex-lang-fg: #9a6700;
+  --c-hl-bg: rgba(9, 105, 218, 0.1);
+  --c-hl-bg-strong: rgba(9, 105, 218, 0.18);
+  --c-hl-fg: #0969da;
+  --c-hl-border: rgba(9, 105, 218, 0.4);
+  --c-section-hl: rgba(9, 105, 218, 0.08);
+
+  --hdr-j: #0969da;
+  --hdr-cls: #1f2328;
+  --hdr-g: #1a7f37;
+
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(9, 105, 218, 0.08), transparent),
+    radial-gradient(800px 500px at 110% 10%, rgba(255, 140, 0, 0.06), transparent),
+    var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(110, 168, 254, 0.12), transparent),
+    radial-gradient(800px 500px at 110% 10%, rgba(255, 122, 89, 0.08), transparent),
+    var(--bg);
+}
+
+.app {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+/* 标题文字容器 */
+.hdr-text {
+  display: inline-flex;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  background-image: linear-gradient(120deg, var(--hdr-from) 0%, var(--hdr-mid) 50%, var(--hdr-to) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  transition: filter 0.3s ease;
+}
+.hdr-text:hover {
+  filter: drop-shadow(0 2px 10px rgba(110, 168, 254, 0.25));
+}
+
+/* 单独 J / Graph 字母段的装饰色（通过 background-clip 已经被覆盖，这里留给未来做非渐变方案） */
+.hdr-j { }
+.hdr-cls { }
+.hdr-g { }
+
+/* 主题变量：标题渐变颜色 */
+:root {
+  --hdr-from: #7fc8ff;   /* 浅蓝 */
+  --hdr-mid:  #6ea8fe;   /* 主蓝（和 --accent 一致） */
+  --hdr-to:   #4c8bf5;   /* 深蓝 */
+}
+html[data-theme="light"] {
+  --hdr-from: #0969da;
+  --hdr-mid:  #0550ae;
+  --hdr-to:   #033d7a;
+}
+.header-logo {
+  width: 44px;
+  height: 44px;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+  transition: transform 0.2s ease;
+}
+.header-logo:hover {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+/* ------ Dropzone ------ */
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 96px 24px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.dropzone:hover,
+.dropzone.drag-over {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+.dropzone.drag-over {
+  transform: scale(1.01);
+}
+.dropzone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.dropzone-icon {
+  color: var(--accent);
+  opacity: 0.85;
+}
+.dropzone-text {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text);
+}
+.dropzone-text strong {
+  color: var(--accent);
+}
+.dropzone-hint {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* ------ Loading ------ */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 80px 0;
+  color: var(--text-dim);
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------ Error ------ */
+.error {
+  border: 1px solid rgba(255, 123, 114, 0.3);
+  background: rgba(255, 123, 114, 0.08);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+}
+.error h2 {
+  margin: 0 0 8px;
+  color: var(--danger);
+  font-size: 18px;
+}
+.error p {
+  margin: 0 0 20px;
+  color: var(--text);
+}
+
+/* ------ Button ------ */
+.btn, .btn-small {
+  font-family: var(--sans);
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+.btn:hover, .btn-small:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.btn-small.ghost {
+  background: transparent;
+}
+
+/* ------ Split View ------ */
+.split-view {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.split-view-3 {
+  gap: 14px;
+}
+
+.panel {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 三栏宽度分配 */
+.panel-left { flex: 0.8; }
+.panel-mid   { flex: 1.25;  }
+.panel-right { flex: 1;    }
+
+@media (max-width: 1400px) {
+  .split-view-3 {
+    flex-wrap: wrap;
+  }
+  .split-view-3 .panel-left,
+  .split-view-3 .panel-mid {
+    flex: 1 1 45%;
+    min-width: 420px;
+  }
+  .split-view-3 .panel-right {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .split-view, .split-view-3 {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .split-view-3 .panel-left,
+  .split-view-3 .panel-mid,
+  .split-view-3 .panel-right {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ------ Result (旧类名保留，兼容 tabs) ------ */
+.result {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  background: var(--panel);
+  margin-bottom: 16px;
+}
+.tab {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+.tab.active {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: var(--border);
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.code-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.code-title .lang {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.code-title .fname {
+  color: var(--text);
+  font-weight: 500;
+}
+.code-title .internal {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.code-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.code-block {
+  margin: 0;
+  padding: 20px 24px;
+  max-height: 70vh;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--panel);
+  border-radius: 0;
+  min-width: 0;                 /* flex 子项里 overflow 生效 */
+}
+.code-block code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+/* ------ Hex Dump 专属样式 ------ */
+.hex-block {
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  padding: 16px;
+  font-variant-ligatures: none;
+  tab-size: 1;
+  white-space: pre;
+  overflow-x: auto;
+}
+.hex-block code {
+  font-family: var(--mono);
+}
+
+/* 结构化 Hex 面板（可选择字节） */
+/* ------ Hex 颜色图例 ------ */
+.hex-legend {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.legend-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: color 0.15s, background 0.15s;
+}
+.legend-toggle:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+.legend-toggle .chevron {
+  display: inline-block;
+  font-size: 9px;
+  transition: transform 0.15s;
+  transform: rotate(0deg);
+}
+.legend-toggle .chevron.open {
+  transform: rotate(90deg);
+}
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px 10px;
+}
+.legend-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  min-width: 48px;
+  flex-shrink: 0;
+}
+.legend-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 4px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: var(--sans);
+  color: var(--text);
+  cursor: default;
+}
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid rgba(127, 127, 127, 0.15);
+}
+/* swatch / label 的颜色统一在"zone 通用"块里处理，通过 JS 注入 --zone-bg / --zone-fg */
+
+.legend-label {
+  font-size: 11px;
+}
+
+.hex-panel {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--panel);
+  overflow: auto;
+  max-height: 70vh;
+  min-width: 0;
+  position: relative;
+  /* 阻止默认文本选择，用自己的选择 */
+  user-select: none;
+}
+/* spacer 承担 padding，让滚动容器是纯的 */
+.hex-virtual-spacer {
+  padding: 14px 12px;
+  box-sizing: content-box;
+  position: relative;
+}
+.hex-empty {
+  padding: 20px;
+  color: var(--text-dim);
+  text-align: center;
+}
+.hex-line {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 1px 0;
+}
+.hex-offset {
+  flex-shrink: 0;
+  width: 64px;                 /* 8 字符偏移 */
+  color: var(--text-dim);
+  padding-right: 12px;
+  text-align: right;
+  opacity: 0.7;
+}
+.hex-bytes {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(16, 22px);
+  gap: 0;
+  padding-right: 14px;
+  border-right: 1px solid var(--border);
+  margin-right: 14px;
+}
+/* 禁止所有 transition 的全局开关（主题切换时瞬时生效） */
+.no-transitions,
+.no-transitions * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.hex-byte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 18px;
+  color: var(--text);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.hex-byte-empty {
+  color: transparent;
+  cursor: default;
+}
+/* .hex-bytes:hover .hex-byte:not(.hex-byte-empty):not(.hl) {
+  background: var(--panel-2);
+} */
+.hex-ascii {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(16, 16px);
+  gap: 0;
+  min-width: 0;
+}
+.hex-ascii-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 18px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.hex-ascii-empty {
+  color: transparent;
+  cursor: default;
+}
+.hex-ascii-cell.hl,
+.hex-byte.hl {
+  background: var(--c-hl-bg-strong) !important;
+  color: var(--c-hl-fg);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--c-hl-border);
+}
+
+/* ------ Zone 着色：16 色全唯一 + 严格冷暖交替 ------ */
+/* HSL 色相环 360° 上均匀取 16 个 hue，每个 hue 唯一 */
+/* 奇数=冷 (hue 120-260)，偶数=暖 (hue 0-90 或 300-360) */
+
+/* Dark 主题（:root 默认）*/
+/* 每个色相都是 hsl(h, s%, l%)，h 唯一，冷暖交替 */
+:root {
+  /* 1.  magic          冷  蓝  hsl(210, 80%, 65%) */
+  --zone-magic-bg:        hsla(210, 80%, 65%, 0.22);
+  --zone-magic-fg:        hsl(210, 80%, 65%);
+  /* 2.  minor_version  暖  金  hsl(45, 90%, 60%) */
+  --zone-minorVersion-bg: hsla(45, 90%, 60%, 0.22);
+  --zone-minorVersion-fg: hsl(45, 90%, 60%);
+  /* 3.  major_version  冷  青  hsl(180, 75%, 55%) */
+  --zone-majorVersion-bg: hsla(180, 75%, 55%, 0.22);
+  --zone-majorVersion-fg: hsl(180, 75%, 55%);
+  /* 4.  cp_count       暖  橙  hsl(20, 95%, 60%) */
+  --zone-cpCount-bg:      hsla(20, 95%, 60%, 0.22);
+  --zone-cpCount-fg:      hsl(20, 95%, 60%);
+  /* 5.  constant_pool  冷  绿  hsl(130, 70%, 55%)   最大块，稍亮 */
+  --zone-constantPool-bg: hsla(130, 70%, 55%, 0.18);
+  --zone-constantPool-fg: hsl(130, 70%, 55%);
+  /* 6.  access_flags   暖  玫  hsl(340, 85%, 60%) */
+  --zone-accessFlags-bg:  hsla(340, 85%, 60%, 0.20);
+  --zone-accessFlags-fg:  hsl(340, 85%, 60%);
+  /* 7.  this_class     冷  靛  hsl(250, 75%, 62%) */
+  --zone-thisClass-bg:    hsla(250, 75%, 62%, 0.22);
+  --zone-thisClass-fg:    hsl(250, 75%, 62%);
+  /* 8.  super_class    暖  红  hsl(0, 85%, 58%) */
+  --zone-superClass-bg:   hsla(0, 85%, 58%, 0.22);
+  --zone-superClass-fg:   hsl(0, 85%, 58%);
+  /* 9.  ifaces_count   冷  青绿 hsl(160, 75%, 50%) */
+  --zone-interfacesCount-bg: hsla(160, 75%, 50%, 0.20);
+  --zone-interfacesCount-fg: hsl(160, 75%, 50%);
+  /* 10. interfaces     暖  橙红 hsl(15, 90%, 55%) */
+  --zone-interfaces-bg:      hsla(15, 90%, 55%, 0.20);
+  --zone-interfaces-fg:      hsl(15, 90%, 55%);
+  /* 11. fields_count   冷  天蓝 hsl(200, 85%, 60%) */
+  --zone-fieldsCount-bg:  hsla(200, 85%, 60%, 0.20);
+  --zone-fieldsCount-fg:  hsl(200, 85%, 60%);
+  /* 12. fields         暖  琥珀 hsl(35, 95%, 58%) */
+  --zone-fields-bg:       hsla(35, 95%, 58%, 0.20);
+  --zone-fields-fg:       hsl(35, 95%, 58%);
+  /* 13. methods_count  冷  蓝紫 hsl(265, 75%, 60%) */
+  --zone-methodsCount-bg: hsla(265, 75%, 60%, 0.22);
+  --zone-methodsCount-fg: hsl(265, 75%, 60%);
+  /* 14. methods        暖  品红 hsl(325, 90%, 55%) */
+  --zone-methods-bg:      hsla(325, 90%, 55%, 0.20);
+  --zone-methods-fg:      hsl(325, 90%, 55%);
+  /* 15. attrs_count    冷  青灰 hsl(190, 25%, 55%) */
+  --zone-attributesCount-bg: hsla(190, 25%, 55%, 0.20);
+  --zone-attributesCount-fg: hsl(190, 25%, 65%);
+  /* 16. attributes     暖  棕褐 hsl(30, 40%, 55%) */
+  --zone-attributes-bg:      hsla(30, 40%, 55%, 0.20);
+  --zone-attributes-fg:      hsl(30, 50%, 62%);
+}
+
+/* Light 主题：加深饱和度和暗色，保证白底可读，保持唯一色相 */
+html[data-theme="light"] {
+  --zone-magic-bg:        hsla(210, 85%, 45%, 0.16);
+  --zone-magic-fg:        hsl(210, 85%, 35%);
+  --zone-minorVersion-bg: hsla(45, 90%, 45%, 0.18);
+  --zone-minorVersion-fg: hsl(45, 85%, 30%);
+  --zone-majorVersion-bg: hsla(180, 75%, 40%, 0.16);
+  --zone-majorVersion-fg: hsl(180, 70%, 30%);
+  --zone-cpCount-bg:      hsla(20, 95%, 45%, 0.16);
+  --zone-cpCount-fg:      hsl(20, 90%, 30%);
+  --zone-constantPool-bg: hsla(130, 65%, 40%, 0.16);
+  --zone-constantPool-fg: hsl(130, 65%, 28%);
+  --zone-accessFlags-bg:  hsla(340, 85%, 45%, 0.16);
+  --zone-accessFlags-fg:  hsl(340, 80%, 32%);
+  --zone-thisClass-bg:    hsla(250, 70%, 45%, 0.16);
+  --zone-thisClass-fg:    hsl(250, 65%, 35%);
+  --zone-superClass-bg:   hsla(0, 85%, 45%, 0.16);
+  --zone-superClass-fg:   hsl(0, 85%, 32%);
+  --zone-interfacesCount-bg: hsla(160, 70%, 40%, 0.14);
+  --zone-interfacesCount-fg: hsl(160, 65%, 28%);
+  --zone-interfaces-bg:      hsla(15, 90%, 45%, 0.16);
+  --zone-interfaces-fg:      hsl(15, 90%, 30%);
+  --zone-fieldsCount-bg:  hsla(200, 80%, 45%, 0.14);
+  --zone-fieldsCount-fg:  hsl(200, 80%, 32%);
+  --zone-fields-bg:       hsla(35, 90%, 45%, 0.16);
+  --zone-fields-fg:       hsl(35, 85%, 30%);
+  --zone-methodsCount-bg: hsla(265, 70%, 45%, 0.14);
+  --zone-methodsCount-fg: hsl(265, 65%, 35%);
+  --zone-methods-bg:      hsla(325, 90%, 45%, 0.16);
+  --zone-methods-fg:      hsl(325, 85%, 30%);
+  --zone-attributesCount-bg: hsla(190, 20%, 45%, 0.18);
+  --zone-attributesCount-fg: hsl(190, 15%, 32%);
+  --zone-attributes-bg:      hsla(30, 35%, 45%, 0.18);
+  --zone-attributes-fg:      hsl(30, 35%, 28%);
+}
+
+/* zone 通用：所有 byte/ascii cell 都吃 --zone-bg 变量 */
+/* JS 在渲染时为每个 .z-XXX 类的元素 inline style 注入 --zone-bg / --zone-fg */
+.hex-byte,
+.hex-ascii-cell {
+  background: var(--zone-bg, transparent);
+  color: var(--zone-fg, inherit);
+}
+
+/* 图例 swatch / label 同理 */
+.legend-swatch {
+  background: var(--zone-bg, transparent);
+}
+.legend-label {
+  color: var(--zone-fg, var(--text-dim));
+}
+
+.selection-indicator {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 3px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ------ 高亮：struct 侧 ------ */
+.struct-section.section-hl > .struct-head {
+  background: var(--c-section-hl);
+}
+.struct-table tbody tr.hl td {
+  background: var(--c-hl-bg-strong);
+  color: var(--c-hl-fg);
+  font-weight: 600;
+}
+.struct-table tbody tr.hl td:first-child::before {
+  content: '';
+  position: absolute;
+}
+
+/* ------ Class Structure Panel ------ */
+.struct-root {
+  padding: 4px 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  overflow: auto;
+  max-height: 75vh;
+  min-width: 0;                /* flex 子项里 overflow:auto 生效的前提 */
+}
+
+.struct-section {
+  border-top: 1px solid var(--border);
+}
+.struct-section:first-child {
+  border-top: none;
+}
+
+.struct-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+.struct-head:hover {
+  background: var(--panel-2);
+}
+.struct-head .chevron {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 9px;
+  color: var(--text-dim);
+  transition: transform 0.15s;
+  width: 10px;
+}
+.struct-head .chevron.open {
+  transform: rotate(90deg);
+}
+
+.struct-body {
+  padding: 2px 0 10px;
+}
+.struct-empty {
+  padding: 6px 14px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ---------- 统一 table 样式 ---------- */
+.struct-table {
+  width: 100%;                  /* 占满 panel 宽度 */
+  border-collapse: collapse;
+  table-layout: fixed;          /* 固定列宽，强制不撑宽 */
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.struct-table thead th {
+  text-align: left;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.3px;
+  border-bottom: 1px solid var(--border);
+  padding: 5px 8px;
+  white-space: nowrap;
+  background: var(--panel-2);
+}
+.struct-table tbody td {
+  padding: 3px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.08);
+  /* 关键：所有 ASCII 字符间都可以断行，确保不会撑宽表格 */
+  white-space: normal;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+.struct-table tbody tr:hover td {
+  background: var(--panel-2);
+}
+
+/* ---------- Header KV 表 ---------- */
+.struct-kv-table .col-k {
+  width: 120px;                 /* 左侧 key 列固定 */
+  color: var(--text-dim);
+  padding-right: 10px;
+  white-space: nowrap;
+}
+.struct-kv-table .col-k.sub {
+  padding-left: 20px;
+}
+.struct-kv-table .col-v {
+  color: var(--text);
+}
+.struct-kv-table .col-v.good {
+  color: var(--c-good);
+}
+.struct-kv-table .col-v.mono {
+  font-family: var(--mono);
+}
+
+/* ---------- Constant Pool 表 ---------- */
+.cp-table .col-idx {
+  width: 44px;
+  color: var(--text-dim);
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cp-table .col-tag {
+  width: 110px;
+  color: var(--c-cp-tag);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.cp-table tbody tr.cp-slot td {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ---------- Member (Fields / Methods) 表 ---------- */
+.member-table .col-idx {
+  width: 44px;
+  color: var(--text-dim);
+}
+.member-table .col-kind {
+  width: 22px;
+  /* text-align: center; */
+}
+.member-table .kind-field {
+  color: var(--c-field);
+  font-weight: 700;
+}
+.member-table .kind-method {
+  color: var(--c-method);
+  font-weight: 700;
+}
+.member-table .col-access {
+  width: 120px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.member-table .col-name {
+  color: var(--text);
+  font-weight: 500;
+}
+.member-table .col-desc {
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+/* CP 引用小标签（Name/Descriptor 列里的 #N） */
+.cp-ref {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--c-cp-tag);
+  background: var(--accent-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+
+/* ---------- Attributes 表 ---------- */
+.attr-table .attr-name-col {
+  color: var(--text);
+}
+.attr-table .attr-len-col {
+  width: 110px;
+  color: var(--text-dim);
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ------ Footer ------ */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.footer a {
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.footer a:hover {
+  color: var(--accent);
+}
+
+/* ------ Header 主题切换 ------ */
+.header {
+  position: relative;
+}
+.header .theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.header .theme-toggle:hover {
+  background: var(--panel-2);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  transform: translateY(-50%) scale(1.06);
+}
+.header .theme-toggle:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* code-title 里带颜色的 lang tag（hex/struct）——用 class 替代 inline style */
+.lang.lang-hex {
+  background: var(--c-hex-lang-bg);
+  color: var(--c-hex-lang-fg);
+}
+.lang.lang-struct {
+  background: var(--accent-bg);
+  color: var(--c-cp-tag);
+}

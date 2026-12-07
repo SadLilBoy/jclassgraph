@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none">
+  <defs>
+    <linearGradient id="primary-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ad4ff" />
+      <stop offset="100%" stop-color="#7fc8ff" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(8, 8)">
+    
+    <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#7fc8ff" fill-opacity="0.12" stroke="#7fc8ff" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <line x1="32" y1="18" x2="19" y2="41" stroke="#7fc8ff" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="32" y1="18" x2="45" y2="41" stroke="#7fc8ff" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="19" y1="41" x2="45" y2="41" stroke="#7fc8ff" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="3 3" stroke-linecap="round" />
+
+    
+    <circle cx="32" cy="18" r="6.2" fill="url(#primary-sky)" />
+    <circle cx="32" cy="18" r="2.2" fill="#ffffff" />
+
+    
+    <circle cx="19" cy="41" r="4.8" fill="#7fc8ff" fill-opacity="0.82" />
+    <circle cx="45" cy="41" r="4.8" fill="#7fc8ff" fill-opacity="0.82" />
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+/* highlight.js github-dark 主题会覆盖 .hljs 样式，我们只需做极少的 reset */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+}
