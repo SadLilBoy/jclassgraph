@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sadlilboy.github.io/jclassgraph/sitemap.xml
+Sitemap: https://jclassgraph.pages.dev/sitemap.xml
