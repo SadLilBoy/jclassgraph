@@ -1,3 +1,19 @@
 # Cloudflare Pages SPA fallback
-# 所有路径都回退到 index.html，由前端路由接管
-/*    /index.html   200
+# 规则按顺序匹配，静态资源和 public 文件优先返回原始内容
+
+# robots / sitemap / google verification — 直接返回
+/robots.txt          /robots.txt          200
+/sitemap.xml         /sitemap.xml         200
+/google8e684ee1f7601b66.html /google8e684ee1f7601b66.html 200
+
+# 静态资源
+/assets/*            /assets/*            200
+/*.svg               /*.svg               200
+/*.png               /*.png               200
+/*.ico               /*.ico               200
+/*.wasm              /*.wasm              200
+/*.txt               /*.txt               200
+/*.xml               /*.xml               200
+
+# SPA fallback — 其余全部回退到 index.html
+/*                   /index.html          200
